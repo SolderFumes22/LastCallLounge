@@ -1,7 +1,7 @@
 {
   "name": "LastCallLounge",
   "version_number": "0.1.0",
-  "website_url": "https://github.com/SolderFumes/LastCallLounge",
+  "website_url": "https://github.com/SolderFumes22/LastCallLounge",
   "description": "An after-hours lounge at The Company: Quota Slots machines that bet your scrap, crew-wide wins and punishments, and a bar that gets you drunk.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305",
