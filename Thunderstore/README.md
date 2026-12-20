@@ -115,3 +115,8 @@ Use a mod manager (Thunderstore Mod Manager or r2modman), or install by hand:
 - Sound effects made with ElevenLabs
 
 Found a bug or have an idea? Let me know on the mod's page.
+
+## AI disclosure
+This mod was made with help from an AI assistant (Claude, by Anthropic).
+AI was used for code, the icon, and the sound effects. Design, testing,
+and tuning were done by me.

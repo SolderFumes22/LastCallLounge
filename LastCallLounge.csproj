@@ -100,5 +100,8 @@
     <Copy SourceFiles="@(LoungeSounds)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\LastCallLounge\sounds" />
     <Message Importance="high" Text="Copied LastCallLounge.dll to your test profile" />
   </Target>
-
+  <ItemGroup>
+    <AssemblyMetadata Include="AI_Assisted_Creation" Value="Code, icon and sounds created with AI assistance" />
+    <AssemblyMetadata Include="AI_Model_Vendor" Value="Anthropic" />
+  </ItemGroup>
 </Project>
