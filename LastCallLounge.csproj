@@ -1,0 +1,104 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Default paths. To use your own, put GameDir and ProfileDir in LastCallLounge.csproj.user
+       next to this file (it is gitignored, so your paths never get uploaded). -->
+  <PropertyGroup>
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+    <ProfileDir>$(AppData)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\Default</ProfileDir>
+  </PropertyGroup>
+
+  <!-- Normal project settings (leave these alone) -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>LastCallLounge</AssemblyName>
+    <RootNamespace>LastCallLounge</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <!-- Game and BepInEx files the mod needs to know about (not copied into the mod) -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Netcode.Runtime">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\Unity.Netcode.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.UnityWebRequestModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(ProfileDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ProfileDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- LethalLib: found wherever the Mod Manager put it inside the profile's plugins folder -->
+    <Reference Include="$(ProfileDir)\BepInEx\plugins\**\LethalLib.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- NetcodePatcher: makes [ServerRpc]/[ClientRpc] actually go over the network.
+       Versions must match the game (same values the working gambling fork uses). -->
+  <PropertyGroup>
+    <NetcodePatcherUnityVersion>2022.3.62</NetcodePatcherUnityVersion>
+    <NetcodePatcherNetcodeVersion>1.12.2</NetcodePatcherNetcodeVersion>
+    <NetcodePatcherTransportVersion>1.0.0</NetcodePatcherTransportVersion>
+  </PropertyGroup>
+  <Target Name="NetcodePatch" AfterTargets="PostBuildEvent">
+    <PropertyGroup>
+      <NcpDeps>$(IntermediateOutputPath)ncp-deps.list</NcpDeps>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(NcpDeps)" Lines="@(ReferencePathWithRefAssemblies)" Overwrite="true" />
+    <Exec Command="netcode-patch -uv $(NetcodePatcherUnityVersion) -nv $(NetcodePatcherNetcodeVersion) -tv $(NetcodePatcherTransportVersion) &quot;$(TargetPath)&quot; --dependency-file &quot;$(NcpDeps)&quot;" />
+  </Target>
+
+  <!-- After every build, copy the mod into your test profile automatically -->
+  <Target Name="CopyToProfile" AfterTargets="NetcodePatch" Condition="Exists('$(ProfileDir)\BepInEx')">
+    <MakeDir Directories="$(ProfileDir)\BepInEx\plugins\LastCallLounge" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\LastCallLounge" />
+    <ItemGroup>
+      <LoungeSounds Include="$(ProjectDir)sounds\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LoungeSounds)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\LastCallLounge\sounds" />
+    <Message Importance="high" Text="Copied LastCallLounge.dll to your test profile" />
+  </Target>
+
+</Project>
