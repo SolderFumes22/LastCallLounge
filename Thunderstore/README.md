@@ -118,5 +118,5 @@ Found a bug or have an idea? Let me know on the mod's page.
 
 ## AI disclosure
 This mod was made with help from an AI assistant (Claude, by Anthropic).
-AI was used for code, the icon, and the sound effects. Design, testing,
+AI was used for code, the icon (Claude), and the sound effects (ElevenLabs). Design, testing,
 and tuning were done by me.
