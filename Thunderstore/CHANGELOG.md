@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+- Fixed the lounge spawning on moons other than The Company in modded packs (it now checks for The Company's map instead of its level number)
+- The lounge is now also cleared the moment the ship takes off
+- Real models: a rusty old Company slot machine with Bell, Coin, Bottle, Bolt and Skull reels, and a matching riveted bar counter with a brass foot rail
+- Less screen clutter: spin results and drinks now show on a floating display above each machine and the bar instead of a pop-up on everyone's screen
+
 ## 0.1.0
 - First release
 - Quota Slots: 3-reel slot machine that bets the scrap you're holding

@@ -10,7 +10,14 @@ namespace LastCallLounge
     [HarmonyPatch(typeof(RoundManager))]
     internal static class LoungeSpawner
     {
-        private const int CompanyLevelId = 3; // The Company's level number in the base game
+        // The Company is found by its MAP (scene) name, not its level number.
+        // Level numbers can shift in modded packs with extra moons; the scene name doesn't.
+        private const string CompanySceneName = "CompanyBuilding";
+
+        private static bool IsCompany(SelectableLevel level)
+        {
+            return level != null && level.sceneName == CompanySceneName;
+        }
 
         internal static GameObject SlotsPrefab;
         internal static GameObject BarPrefab;
@@ -27,7 +34,10 @@ namespace LastCallLounge
             if (!IsHost) return;
             DespawnAll();
 
-            if (__instance.currentLevel == null || __instance.currentLevel.levelID != CompanyLevelId) return;
+            var level = __instance.currentLevel;
+            bool company = IsCompany(level);
+            Plugin.Log.LogInfo($"Level loading: {level?.PlanetName} (scene {level?.sceneName}, id {level?.levelID}) -> lounge {(company ? "ON" : "off")}");
+            if (!company) return;
 
             SpawnSlotsRow();
             Spawn(BarPrefab, LoungeConfig.BarPosition.Value, LoungeConfig.BarRotation.Value);
@@ -69,13 +79,26 @@ namespace LastCallLounge
             Plugin.Log.LogInfo($"Spawned {prefab.name} at {position}");
         }
 
-        private static void DespawnAll()
+        internal static void DespawnAll()
         {
             foreach (var netObj in spawned)
             {
                 if (netObj != null && netObj.IsSpawned) netObj.Despawn(true);
             }
             spawned.Clear();
+        }
+    }
+
+    // Extra safety: also clear the lounge the moment the ship takes off
+    [HarmonyPatch(typeof(StartOfRound))]
+    internal static class LoungeShipLeave
+    {
+        [HarmonyPatch("ShipLeave")]
+        [HarmonyPostfix]
+        private static void OnShipLeave()
+        {
+            if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
+            LoungeSpawner.DespawnAll();
         }
     }
 }

@@ -4,7 +4,7 @@
 
 Last Call Lounge adds an after-hours lounge to The Company: a row of **Quota Slots** machines and a **bar** where the crew can drink between sells. Spin your scrap for a better payout, buy the whole crew a round, or get written up for a bad shift.
 
-> **Early version.** The machines and bar are placeholder boxes for now. Real models are on the way.
+> **Early version.** The slot machines and the bar have their real models now. A bartender is on the way.
 
 ---
 

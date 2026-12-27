@@ -57,6 +57,14 @@
       <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.AudioModule">
       <HintPath>$(GameDir)\Lethal Company_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
       <Private>false</Private>
@@ -98,6 +106,10 @@
       <LoungeSounds Include="$(ProjectDir)sounds\*.*" />
     </ItemGroup>
     <Copy SourceFiles="@(LoungeSounds)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\LastCallLounge\sounds" />
+    <ItemGroup>
+      <LoungeModels Include="$(ProjectDir)GameModels\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LoungeModels)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\LastCallLounge\models" />
     <Message Importance="high" Text="Copied LastCallLounge.dll to your test profile" />
   </Target>
   <ItemGroup>

@@ -30,7 +30,10 @@ namespace LastCallLounge
         private void Awake()
         {
             trigger = GetComponentInChildren<InteractTrigger>();
+            display = FloatingDisplay.Create(transform, 1.7f); // just above the counter
         }
+
+        private FloatingDisplay display;
 
         public override void OnNetworkSpawn()
         {
@@ -148,7 +151,13 @@ namespace LastCallLounge
             if (drinker == null) return;
 
             Drink drink = Drinks[drinkIndex];
-            PlayerEffects.Tip("Last Call Lounge", $"{drinker.playerUsername} downs {drink.Name}");
+            string line = $"{drinker.playerUsername} downs {drink.Name}";
+            if (drink.Mystery)
+            {
+                string[] surprises = { "<color=#ff5555>...it was VERY strong</color>", "<color=#66ff66>...and feels great</color>", "<color=#ff5555>...that was NOT a drink</color>" };
+                line += "\n" + surprises[Mathf.Clamp(surprise, 0, surprises.Length - 1)];
+            }
+            display?.Show(line, 4f);
             SoundBank.Play("pour", transform.position + Vector3.up);
             StartCoroutine(GulpLater(drinker));
 
@@ -163,15 +172,12 @@ namespace LastCallLounge
             switch (surprise)
             {
                 case 0:
-                    PlayerEffects.Tip("Mystery shot", "Oh no. That was strong.", true);
                     StartCoroutine(PlayerEffects.GetDrunk(drinker, 2.5f, 8f));
                     break;
                 case 1:
-                    PlayerEffects.Tip("Mystery shot", "You feel... great, actually.");
                     PlayerEffects.HealFull(drinker);
                     break;
                 default:
-                    PlayerEffects.Tip("Mystery shot", "That was NOT a drink.", true);
                     PlayerEffects.HurtNonLethal(drinker, 15);
                     break;
             }

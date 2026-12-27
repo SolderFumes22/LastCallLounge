@@ -2,5 +2,9 @@ bin/
 obj/
 .vs/
 *.user
-upload/
+*.suo
+
+# Build/upload leftovers and big raw source files
 *.zip
+upload/
+Models/Original/

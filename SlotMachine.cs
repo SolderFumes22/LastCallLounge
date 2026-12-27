@@ -90,7 +90,10 @@ namespace LastCallLounge
         private void Awake()
         {
             trigger = GetComponentInChildren<InteractTrigger>();
+            display = FloatingDisplay.Create(transform, 2.6f); // just above the 2m-tall machine
         }
+
+        private FloatingDisplay display;
 
         public override void OnNetworkSpawn()
         {
@@ -205,15 +208,16 @@ namespace LastCallLounge
 
             Vector3 here = transform.position + Vector3.up;
 
-            // Reveal the reels one at a time
+            // Reveal the reels one at a time on the machine's own display (not everyone's HUD)
+            string head = $"{who}  bets {oldValue}";
             SoundBank.Play("lever", here);
-            PlayerEffects.Tip("Quota Slots", $"{who} bets {oldValue}...   [ ? ]  [ ? ]  [ ? ]");
+            display?.Show($"{head}\n[ ? ]  [ ? ]  [ ? ]", 0f);
             yield return new WaitForSeconds(step);
             SoundBank.Play("reel_stop", here);
-            PlayerEffects.Tip("Quota Slots", $"[ {SymbolNames[a]} ]  [ ? ]  [ ? ]");
+            display?.Show($"{head}\n[ {SymbolNames[a]} ]  [ ? ]  [ ? ]", 0f);
             yield return new WaitForSeconds(step);
             SoundBank.Play("reel_stop", here);
-            PlayerEffects.Tip("Quota Slots", $"[ {SymbolNames[a]} ]  [ {SymbolNames[b]} ]  [ ? ]");
+            display?.Show($"{head}\n[ {SymbolNames[a]} ]  [ {SymbolNames[b]} ]  [ ? ]", 0f);
             yield return new WaitForSeconds(step);
             SoundBank.Play("reel_stop", here);
 
@@ -225,9 +229,9 @@ namespace LastCallLounge
             // Scrap value only changes on the computer that runs this, so every computer runs it
             if (scrap != null) scrap.SetScrapValue(newValue);
 
-            PlayerEffects.Tip(payout.Name,
-                $"[ {SymbolNames[a]} ]  [ {SymbolNames[b]} ]  [ {SymbolNames[c]} ]\n" + string.Format(payout.Message, who) + $"\nScrap: {oldValue} -> {newValue}",
-                payout.Warning);
+            string valueColor = newValue > oldValue ? "#66ff66" : (newValue < oldValue ? "#ff5555" : "#ffffff");
+            string result = $"<b>{payout.Name}</b>\n[ {SymbolNames[a]} ]  [ {SymbolNames[b]} ]  [ {SymbolNames[c]} ]\n{oldValue}  ->  <color={valueColor}>{newValue}</color>";
+            display?.Show(result, 6f);
 
             // Crew effects: each computer decides if it applies to ITS OWN player
             var me = PlayerEffects.LocalPlayer;
@@ -249,7 +253,7 @@ namespace LastCallLounge
                 yield return new WaitForSeconds(1.5f);
                 Punishment p = Punishments[punishment];
                 SoundBank.Play("punish", here);
-                PlayerEffects.Tip(p.Name, string.Format(p.Message, who), true);
+                display?.Show(result + $"\n<color=#ff5555>{p.Name}</color>", 6f);
 
                 if (spinner != null && me == spinner)
                 {
