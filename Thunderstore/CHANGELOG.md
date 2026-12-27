@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- No more pop-ups at the slot machine: the "put some scrap on the line" hint now shows on the machine's own display
+
 ## 0.1.1
 - Fixed the lounge spawning on moons other than The Company in modded packs (it now checks for The Company's map instead of its level number)
 - The lounge is now also cleared the moment the ship takes off

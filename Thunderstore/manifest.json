@@ -1,6 +1,6 @@
 {
   "name": "LastCallLounge",
-  "version_number": "0.1.1",
+  "version_number": "0.1.2",
   "website_url": "https://github.com/SolderFumes22/LastCallLounge",
   "description": "An after-hours lounge at The Company: Quota Slots machines that bet your scrap, crew-wide wins and punishments, and a bar that gets you drunk.",
   "dependencies": [

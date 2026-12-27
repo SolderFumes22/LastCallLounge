@@ -94,6 +94,7 @@ namespace LastCallLounge
         }
 
         private FloatingDisplay display;
+        private bool busyLocal;   // a spin is playing on this computer
 
         public override void OnNetworkSpawn()
         {
@@ -118,7 +119,8 @@ namespace LastCallLounge
             GrabbableObject held = player.currentlyHeldObjectServer;
             if (held == null || held.itemProperties == null || !held.itemProperties.isScrap)
             {
-                PlayerEffects.Tip("Quota Slots", "Put some scrap on the line first.");
+                // Only on this player's screen, on the machine itself (no HUD pop-up)
+                if (!busyLocal) display?.Show("Put some scrap on the line first", 2.5f);
                 return;
             }
 
@@ -204,6 +206,7 @@ namespace LastCallLounge
             string who = spinner != null ? spinner.playerUsername : "Someone";
             float step = Mathf.Max(0.3f, LoungeConfig.SpinSeconds.Value / 3f);
 
+            busyLocal = true;
             SetPrompt(false, spinsLeft);
 
             Vector3 here = transform.position + Vector3.up;
@@ -266,6 +269,7 @@ namespace LastCallLounge
                 }
             }
 
+            busyLocal = false;
             SetPrompt(true, spinsLeft);
             if (IsServer) busy = false;
         }

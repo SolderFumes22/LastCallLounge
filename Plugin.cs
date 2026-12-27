@@ -13,7 +13,7 @@ namespace LastCallLounge
     {
         public const string GUID = "SolderFumes.LastCallLounge";
         public const string NAME = "LastCallLounge";
-        public const string VERSION = "0.1.1";
+        public const string VERSION = "0.1.2";
 
         internal static ManualLogSource Log;
 
