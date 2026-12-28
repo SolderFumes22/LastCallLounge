@@ -19,11 +19,22 @@ namespace LastCallLounge
 
         internal static string Folder;   // the plugin folder, set by Plugin.Awake
 
+        // Mod managers flatten the package on install, so the model files can end up
+        // right next to the DLL instead of in a "models" subfolder. Check both.
+        private static string ModelsDir
+        {
+            get
+            {
+                string sub = Path.Combine(Folder, "models");
+                return Directory.Exists(sub) ? sub : Folder;
+            }
+        }
+
         private static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
         private static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
 
         internal static bool Exists(string name) =>
-            Folder != null && File.Exists(Path.Combine(Folder, "models", name + ".mesh"));
+            Folder != null && File.Exists(Path.Combine(ModelsDir, name + ".mesh"));
 
         private void Start()
         {
@@ -50,7 +61,7 @@ namespace LastCallLounge
         private static Mesh GetMesh(string name)
         {
             if (meshes.TryGetValue(name, out Mesh cached)) return cached;
-            string path = Path.Combine(Folder, "models", name + ".mesh");
+            string path = Path.Combine(ModelsDir, name + ".mesh");
             Mesh mesh = null;
             int triCount = 0;
             try
@@ -151,7 +162,7 @@ namespace LastCallLounge
         {
             foreach (string ext in new[] { ".png", ".jpg" })
             {
-                string path = Path.Combine(Folder, "models", baseName + ext);
+                string path = Path.Combine(ModelsDir, baseName + ext);
                 if (!File.Exists(path)) continue;
                 var tex = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear) { name = baseName };
                 if (!tex.LoadImage(File.ReadAllBytes(path), false))

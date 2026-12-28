@@ -23,10 +23,13 @@ namespace LastCallLounge
 
         internal static void LoadAll(string pluginFolder)
         {
+            // Mod managers flatten the package on install, so the sounds can end up
+            // right next to the DLL instead of in a "sounds" subfolder. Check both.
             string folder = Path.Combine(pluginFolder, "sounds");
+            if (!Directory.Exists(folder)) folder = pluginFolder;
             if (!Directory.Exists(folder))
             {
-                Plugin.Log.LogWarning($"No sounds folder at {folder}; the lounge will be silent.");
+                Plugin.Log.LogWarning($"No sounds found at {folder}; the lounge will be silent.");
                 return;
             }
 
